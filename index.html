@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slot Occupational Therapy GSCc</title>
+    <style>
+        :root {
+            --primary-color: #e63946;
+            --primary-hover: #d62828;
+            --bg-color: #fff5f5;
+            --card-bg: #ffffff;
+            --text-color: #2b2d42;
+            --border-color: #f1a7a7;
+            --disabled-color: #e9ecef;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+        body { background-color: var(--bg-color); color: var(--text-color); display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 15px; }
+        .booking-container { background: var(--card-bg); max-width: 500px; width: 100%; padding: 25px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border: 2px solid var(--border-color); }
+        
+        .header { text-align: center; margin-bottom: 25px; }
+        .header img { width: 130px; height: 130px; object-fit: contain; margin-bottom: 12px; display: block; margin-left: auto; margin-right: auto; }
+        .header h1 { color: var(--primary-color); font-size: 24px; margin-bottom: 8px; font-weight: 700; }
+        
+        .form-group { margin-bottom: 20px; }
+        label { display: block; font-weight: 600; margin-bottom: 8px; }
+        
+        input[type="date"], input[type="text"], input[type="tel"], input[type="email"] {
+            width: 100%; padding: 14px; border: 2px solid var(--border-color); border-radius: 12px; font-size: 16px; outline: none;
+        }
+
+        .slots-grid { display: flex; flex-direction: column; gap: 10px; margin-top: 5px; }
+        .slot-option input[type="radio"] { display: none; }
+        
+        .slot-label {
+            display: block; text-align: center; padding: 15px; background: #fff; border: 2px solid var(--border-color); border-radius: 12px; cursor: pointer; font-size: 16px; font-weight: bold; transition: all 0.2s ease;
+        }
+
+        .slot-option input[type="radio"]:checked + .slot-label { background: var(--primary-color); color: white; border-color: var(--primary-color); }
+        .slot-option input[type="radio"]:disabled + .slot-label { background: var(--disabled-color); color: #6c757d; border-color: #ccc; cursor: not-allowed; text-decoration: line-through; }
+
+        .real-file-btn { width: 100%; padding: 12px; background: #fff8f8; border: 2px dashed var(--primary-color); border-radius: 12px; font-size: 15px; }
+        
+        .btn-submit {
+            width: 100%; background: var(--primary-color); color: white; border: none; padding: 16px; font-size: 18px; font-weight: bold; border-radius: 12px; cursor: pointer; margin-top: 15px;
+        }
+        .btn-submit:disabled { background: #ccc; }
+        #statusCheck { font-size: 14px; font-weight: bold; margin-top: 5px; display: inline-block; }
+
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.6); display: none; justify-content: center; align-items: center; padding: 20px; z-index: 9999; }
+        .slip-box { background: white; width: 100%; max-width: 420px; padding: 25px; border-radius: 15px; box-shadow: 0 5px 25px rgba(0,0,0,0.2); border-top: 8px solid #2a9d8f; }
+        .slip-header { text-align: center; margin-bottom: 20px; }
+        .slip-header h2 { color: #2a9d8f; margin-bottom: 5px; }
+        .slip-line { border-bottom: 2px dashed #ccc; margin: 15px 0; }
+        .slip-row { display: flex; justify-content: space-between; margin-bottom: 12px; font-size: 15px; }
+        .slip-row span:first-child { color: #666; font-weight: 500; }
+        .slip-row span:last-child { font-weight: bold; text-align: right; }
+        
+        .btn-whatsapp {
+            width: 100%; background: #25D366; color: white; border: none; padding: 14px; border-radius: 10px; font-size: 16px; font-weight: bold; cursor: pointer; text-align: center; text-decoration: none; display: block; margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="booking-container">
+    <div class="header">
+        <img src="https://lh3.googleusercontent.com/d/1vzc9t7J4eD5L4ZFoAJzWtNb45f5sQw90" alt="Logo GSCc" onerror="this.src='https://placehold.co/120x120?text=Logo+GSCc'">
+        <h1>Slot Occupational Therapy GSCc ✨</h1>
+        <p>Sila isi maklumat tempahan di bawah</p>
+    </div>
+
+    <form id="bookingForm" onsubmit="handleFormSubmit(event)">
+        <div class="form-group">
+            <label for="bookingDate">1. Pilih Tarikh Sesi</label>
+            <input type="date" id="bookingDate" required>
+            <span id="statusCheck"></span>
+        </div>
+
+        <div class="form-group">
+            <label>2. Pilih Slot Waktu (1 Jam/Sesi)</label>
+            <div class="slots-grid" id="slotsContainer">
+                <div class="slot-option">
+                    <input type="radio" id="slot_0" name="timeSlot" value="SLOT 1" required>
+                    <label for="slot_0" id="label_0" class="slot-label">SLOT 1</label>
+                </div>
+                <div class="slot-option">
+                    <input type="radio" id="slot_1" name="timeSlot" value="SLOT 2" required>
+                    <label for="slot_1" id="label_1" class="slot-label">SLOT 2</label>
+                </div>
+                <div class="slot-option">
+                    <input type="radio" id="slot_2" name="timeSlot" value="SLOT 3" required>
+                    <label for="slot_2" id="label_2" class="slot-label">SLOT 3</label>
+                </div>
+                <div class="slot-option">
+                    <input type="radio" id="slot_3" name="timeSlot" value="SLOT 4" required>
+                    <label for="slot_3" id="label_3" class="slot-label">SLOT 4</label>
+                </div>
+                <div class="slot-option">
+                    <input type="radio" id="slot_4" name="timeSlot" value="SLOT 5" required>
+                    <label for="slot_4" id="label_4" class="slot-label">SLOT 5</label>
+                </div>
+            </div>
+        </div>
+
+        <hr style="border: 0; border-top: 1px solid var(--border-color); margin: 20px 0;">
+
+        <div class="form-group">
+            <label for="userName">Nama Pelajar</label>
+            <input type="text" id="userName" placeholder="Nama penuh pelajar" required>
+        </div>
+
+        <div class="form-group">
+            <label for="userPhone">No. Telefon Ibu/Bapa/Penjaga</label>
+            <input type="tel" id="userPhone" placeholder="Contoh: 0123456789" required>
+        </div>
+
+        <div class="form-group">
+            <label for="userEmail">Emel <span style="font-weight:normal;color:#888;">(Opsional)</span></label>
+            <input type="email" id="userEmail" placeholder="contoh@emel.com">
+        </div>
+
+        <div class="form-group">
+            <label>Sahkan Bayaran (Upload Resit)</label>
+            <input type="file" id="receipt" class="real-file-btn" accept="image/*,application/pdf" required>
+        </div>
+
+        <button type="submit" class="btn-submit">Sahkan Tempahan Now! 🚀</button>
+    </form>
+</div>
+
+<div class="modal-overlay" id="slipModal">
+    <div class="slip-box">
+        <div class="slip-header">
+            <h2>RESIT TEMPAHAN</h2>
+            <p style="color:#666; font-size:13px;">Pusat Terapi GSCc</p>
+        </div>
+        <div class="slip-line"></div>
+        <div class="slip-row"><span>Status:</span><span style="color:#2a9d8f;">BERJAYA DISIMPAN ✓</span></div>
+        <div class="slip-row"><span>Nama Pelajar:</span><span id="slipName">-</span></div>
+        <div class="slip-row"><span>No. Telefon:</span><span id="slipPhone">-</span></div>
+        <div class="slip-row"><span>Tarikh Sesi:</span><span id="slipDate">-</span></div>
+        <div class="slip-row"><span>Slot Pilihan:</span><span id="slipSlot">-</span></div>
+        <div class="slip-line"></div>
+        <p style="font-size:13px; color:#e63946; text-align:center; font-weight:600; line-height: 1.4;">
+            Sila beri bukti resit pembayaran dan resit tempahan di WhatsApp +60123422557 untuk memudahkan pihak admin membuat semakan. Terima kasih!
+        </p>
+        <a href="#" id="waLink" class="btn-whatsapp">📲 Hantar ke WhatsApp Admin</a>
+    </div>
+</div>
+
+<script>
+    // URL WEB APP TERBAHARU ANDA
+    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzuaKja65wLK38OwGO44KOGh8xAsA0U_L4F71GpX_bS6X8LFup3jtevmOjMbhdcQBCT/exec";
+    const ADMIN_WHATSAPP = "60123422557"; 
+
+    document.getElementById('bookingDate').setAttribute('min', new Date().toISOString().split('T')[0]);
+
+    // FUNGSI PENUKARAN FORMAT TARIKH UNTUK PERBANDINGAN MULTI-FORMAT
+    function pastikanFormatSama(inputDateStr) {
+        if (!inputDateStr) return "";
+        let d = new Date(inputDateStr);
+        if (isNaN(d.getTime())) {
+            // Jika mengandungi format DD/MM/YYYY
+            if (inputDateStr.includes("/")) {
+                let parts = inputDateStr.split("/");
+                if (parts[2] && parts[2].length === 4) {
+                    return `${parts[2]}-${parts[1].padStart(2, '0')}-${parts[0].padStart(2, '0')}`;
+                }
+            }
+            return inputDateStr;
+        }
+        let ye = d.getFullYear();
+        let mo = String(d.getMonth() + 1).padStart(2, '0');
+        let da = String(d.getDate()).padStart(2, '0');
+        return `${ye}-${mo}-${da}`;
+    }
+
+    // MEKANISME SEMAKAN SLOT AGERESIF KELAS PERTAMA (ANTI-BERTINDIH JADUAL)
+    document.getElementById('bookingDate').addEventListener('change', function() {
+        const dipilihTarikh = this.value; // Format input asal HTML: YYYY-MM-DD
+        const statusText = document.getElementById('statusCheck');
+        statusText.innerText = "Menyemak kekosongan slot... ⏳";
+        statusText.style.color = "#e63946";
+
+        // Set semula semua butang radio kepada asal sebelum semakan dilakukan
+        for (let i = 0; i < 5; i++) {
+            document.getElementById(`slot_${i}`).disabled = false;
+            document.getElementById(`label_${i}`).innerHTML = `SLOT ${i + 1}`;
+        }
+
+        fetch(WEB_APP_URL + "?nocache=" + new Date().getTime())
+        .then(response => response.json())
+        .then(bookedSlots => {
+            statusText.innerText = "Semakan selesai! Sila pilih slot kosong ✨";
+            statusText.style.color = "#2a9d8f";
+            
+            bookedSlots.forEach(booking => {
+                // Menukar tarikh dari sheet dan borang kepada format standard yang serupa (YYYY-MM-DD)
+                let tarikhSheetTerlaras = pastikanFormatSama(booking.tarikh);
+                let tarikhBorangTerlaras = pastikanFormatSama(dipilihTarikh);
+                
+                if (tarikhSheetTerlaras === tarikhBorangTerlaras) {
+                    for (let i = 0; i < 5; i++) {
+                        const slotName = `SLOT ${i + 1}`;
+                        if (String(booking.slot).trim().toUpperCase() === slotName) {
+                            document.getElementById(`slot_${i}`).disabled = true;
+                            document.getElementById(`label_${i}`).innerHTML = `${slotName} <b style="color:#d62828;">[PENUH ❌]</b>`;
+                        }
+                    }
+                }
+            });
+        })
+        .catch(() => {
+            statusText.innerText = "Semakan aktif (Sedia diguna).";
+            statusText.style.color = "#f4a261";
+        });
+    });
+
+    function handleFormSubmit(event) {
+        event.preventDefault();
+        const btnSubmit = document.querySelector('.btn-submit');
+        btnSubmit.innerText = "Sedang Menyimpan Data... ⏳";
+        btnSubmit.disabled = true;
+
+        const date = document.getElementById('bookingDate').value;
+        const slot = document.querySelector('input[name="timeSlot"]:checked').value;
+        const name = document.getElementById('userName').value;
+        const phone = document.getElementById('userPhone').value;
+        const email = document.getElementById('userEmail').value || "Tiada";
+        const fileInput = document.getElementById('receipt').files[0];
+
+        var details = {
+            'tarikh': date,
+            'slot': slot,
+            'nama': name,
+            'telefon': phone,
+            'email': email,
+            'fileName': fileInput ? fileInput.name : "Tiada Fail"
+        };
+
+        var searchParams = new URLSearchParams();
+        for (var key in details) {
+            searchParams.append(key, details[key]);
+        }
+
+        fetch(WEB_APP_URL, {
+            method: 'POST',
+            body: searchParams,
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' }
+        })
+        .then(() => { bukaResitPopup(name, phone, date, slot); })
+        .catch(() => { bukaResitPopup(name, phone, date, slot); });
+    }
+
+    function bukaResitPopup(name, phone, date, slot) {
+        document.getElementById('slipName').innerText = name.toUpperCase();
+        document.getElementById('slipPhone').innerText = phone;
+        document.getElementById('slipDate').innerText = date;
+        document.getElementById('slipSlot').innerText = slot;
+
+        const mesejWA = `Hai Admin Pusat Terapi,%0A%0ASaya ingin mengesahkan tempahan slot terapi bertarikh *${date}*:%0A%0A*DETAIL BOOKING:*%0A👤 Nama Pelajar: ${name.toUpperCase()}%0A📞 No. Tel Penjaga: ${phone}%0A⏰ Slot Pilihan: *${slot}*%0A%0A(Saya sertakan bukti gambar resit pembayaran di bawah ini). Terima kasih!`;
+        
+        document.getElementById('waLink').href = `https://wa.me/${ADMIN_WHATSAPP}?text=${mesejWA}`;
+        document.getElementById('slipModal').style.display = 'flex';
+        document.getElementById('bookingForm').reset();
+        document.querySelector('.btn-submit').innerText = "Sahkan Tempahan Now! 🚀";
+        document.querySelector('.btn-submit').disabled = false;
+    }
+</script>
+</body>
+</html>
