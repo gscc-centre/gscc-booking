@@ -35,6 +35,7 @@
         
         .slot-label {
             display: block; text-align: center; padding: 15px; background: #fff; border: 2px solid var(--border-color); border-radius: 12px; cursor: pointer; font-size: 16px; font-weight: bold; transition: all 0.2s ease;
+            line-height: 1.4;
         }
 
         .slot-option input[type="radio"]:checked + .slot-label { background: var(--primary-color); color: white; border-color: var(--primary-color); }
@@ -49,7 +50,7 @@
         #statusCheck { font-size: 14px; font-weight: bold; margin-top: 5px; display: inline-block; }
 
         .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.6); display: none; justify-content: center; align-items: center; padding: 20px; z-index: 9999; }
-        .slip-box { background: white; width: 100%; max-width: 420px; padding: 25px; border-radius: 15px; box-shadow: 0 5px 25px rgba(0,0,0,0.2); border-top: 8px solid #2a9d8f; }
+        .slip-box { background: white; width: 100%; max-width: 420px; padding: 25px; border-radius: 15px; box-shadow: 0 5px 25px rgba(0,0,0,0.2); border-top: 8px solid #2a9d8f; max-height: 90vh; overflow-y: auto; }
         .slip-header { text-align: center; margin-bottom: 20px; }
         .slip-header h2 { color: #2a9d8f; margin-bottom: 5px; }
         .slip-line { border-bottom: 2px dashed #ccc; margin: 15px 0; }
@@ -57,6 +58,11 @@
         .slip-row span:first-child { color: #666; font-weight: 500; }
         .slip-row span:last-child { font-weight: bold; text-align: right; }
         
+        /* PENAMBAHAN STYLE KOTAK PERINGATAN */
+        .reminder-box { background: #fff9e6; border-left: 4px solid #f4a261; padding: 12px; margin: 15px 0; border-radius: 6px; text-align: left; font-size: 13px; }
+        .reminder-box ul { padding-left: 15px; margin-top: 5px; }
+        .reminder-box li { margin-bottom: 5px; line-height: 1.4; }
+
         .btn-whatsapp {
             width: 100%; background: #25D366; color: white; border: none; padding: 14px; border-radius: 10px; font-size: 16px; font-weight: bold; cursor: pointer; text-align: center; text-decoration: none; display: block; margin-top: 20px;
         }
@@ -81,25 +87,26 @@
         <div class="form-group">
             <label>2. Pilih Slot Waktu (1 Jam/Sesi)</label>
             <div class="slots-grid" id="slotsContainer">
+                <!-- PENGUBAHAN 1: Memasukkan Nama Slot berserta Waktu Terperinci -->
                 <div class="slot-option">
-                    <input type="radio" id="slot_0" name="timeSlot" value="SLOT 1" required>
-                    <label for="slot_0" id="label_0" class="slot-label">SLOT 1</label>
+                    <input type="radio" id="slot_0" name="timeSlot" value="SLOT 1 (10.30pagi-11.30pagi)" required>
+                    <label for="slot_0" id="label_0" class="slot-label">SLOT 1<br><span style="font-size:13px; font-weight:normal; color:#555;">(10.30am - 11.30am)</span></label>
                 </div>
                 <div class="slot-option">
-                    <input type="radio" id="slot_1" name="timeSlot" value="SLOT 2" required>
-                    <label for="slot_1" id="label_1" class="slot-label">SLOT 2</label>
+                    <input type="radio" id="slot_1" name="timeSlot" value="SLOT 2 (11.30pagi-12.30tengahari)" required>
+                    <label for="slot_1" id="label_1" class="slot-label">SLOT 2<br><span style="font-size:13px; font-weight:normal; color:#555;">(11.30am - 12.30pm)</span></label>
                 </div>
                 <div class="slot-option">
-                    <input type="radio" id="slot_2" name="timeSlot" value="SLOT 3" required>
-                    <label for="slot_2" id="label_2" class="slot-label">SLOT 3</label>
+                    <input type="radio" id="slot_2" name="timeSlot" value="SLOT 3 (1.30petang-2.30petang)" required>
+                    <label for="slot_2" id="label_2" class="slot-label">SLOT 3<br><span style="font-size:13px; font-weight:normal; color:#555;">(1.30pm - 2.30pm)</span></label>
                 </div>
                 <div class="slot-option">
-                    <input type="radio" id="slot_3" name="timeSlot" value="SLOT 4" required>
-                    <label for="slot_3" id="label_3" class="slot-label">SLOT 4</label>
+                    <input type="radio" id="slot_3" name="timeSlot" value="SLOT 4 (2.30petang-3.30petang)" required>
+                    <label for="slot_3" id="label_3" class="slot-label">SLOT 4<br><span style="font-size:13px; font-weight:normal; color:#555;">(2.30pm - 3.30pm)</span></label>
                 </div>
                 <div class="slot-option">
-                    <input type="radio" id="slot_4" name="timeSlot" value="SLOT 5" required>
-                    <label for="slot_4" id="label_4" class="slot-label">SLOT 5</label>
+                    <input type="radio" id="slot_4" name="timeSlot" value="SLOT 5 (3.30petang-4.30petang)" required>
+                    <label for="slot_4" id="label_4" class="slot-label">SLOT 5<br><span style="font-size:13px; font-weight:normal; color:#555;">(3.30pm - 4.30pm)</span></label>
                 </div>
             </div>
         </div>
@@ -143,6 +150,19 @@
         <div class="slip-row"><span>Tarikh Sesi:</span><span id="slipDate">-</span></div>
         <div class="slip-row"><span>Slot Pilihan:</span><span id="slipSlot">-</span></div>
         <div class="slip-line"></div>
+        
+        <!-- PENGUBAHAN 2: Penambahan Paparan Visual Ayat Peringatan Mesra -->
+        <div class="reminder-box">
+            <div style="text-align:center; font-weight:bold; color:#d62828; margin-bottom:5px;">🌟 Peringatan Mesra 🌟</div>
+            <ul>
+                <li>Sila hadir mengikut masa yang ditempah.</li>
+                <li>Penukaran tarikh/masa perlu dibuat sekurang-kurangnya 5 hari lebih awal.</li>
+                <li>Kelewatan or ketidakhadiran pada waktu ditempah tidak layak untuk pemulangan wang.</li>
+                <li>Tempoh sesi: <b>50 minit terapi + 10 minit konsultasi</b>.</li>
+            </ul>
+            <div style="text-align:center; font-size:12px; margin-top:8px; font-style:italic; color:#555;">🌹 Terima kasih atas kerjasama ibu bapa/penjaga. 🌹</div>
+        </div>
+
         <p style="font-size:13px; color:#e63946; text-align:center; font-weight:600; line-height: 1.4;">
             Sila beri bukti resit pembayaran dan resit tempahan di WhatsApp +60123422557 untuk memudahkan pihak admin membuat semakan. Terima kasih!
         </p>
@@ -151,18 +171,16 @@
 </div>
 
 <script>
-    // URL WEB APP TERBAHARU ANDA
+    // MENGGUNA KAN SEMULA URL KOD ASAL ANDA
     const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzuaKja65wLK38OwGO44KOGh8xAsA0U_L4F71GpX_bS6X8LFup3jtevmOjMbhdcQBCT/exec";
     const ADMIN_WHATSAPP = "60123422557"; 
 
     document.getElementById('bookingDate').setAttribute('min', new Date().toISOString().split('T')[0]);
 
-    // FUNGSI PENUKARAN FORMAT TARIKH UNTUK PERBANDINGAN MULTI-FORMAT
     function pastikanFormatSama(inputDateStr) {
         if (!inputDateStr) return "";
         let d = new Date(inputDateStr);
         if (isNaN(d.getTime())) {
-            // Jika mengandungi format DD/MM/YYYY
             if (inputDateStr.includes("/")) {
                 let parts = inputDateStr.split("/");
                 if (parts[2] && parts[2].length === 4) {
@@ -177,17 +195,24 @@
         return `${ye}-${mo}-${da}`;
     }
 
-    // MEKANISME SEMAKAN SLOT AGERESIF KELAS PERTAMA (ANTI-BERTINDIH JADUAL)
     document.getElementById('bookingDate').addEventListener('change', function() {
-        const dipilihTarikh = this.value; // Format input asal HTML: YYYY-MM-DD
+        const dipilihTarikh = this.value; 
         const statusText = document.getElementById('statusCheck');
         statusText.innerText = "Menyemak kekosongan slot... ⏳";
         statusText.style.color = "#e63946";
 
-        // Set semula semua butang radio kepada asal sebelum semakan dilakukan
+        // Teks asas struktur butang radio dibina semula sewaktu pertukaran tarikh
+        const namaPaparanSlot = [
+            "SLOT 1<br><span style='font-size:13px; font-weight:normal; color:#555;'>(10.30am - 11.30am)</span>",
+            "SLOT 2<br><span style='font-size:13px; font-weight:normal; color:#555;'>(11.30am - 12.30pm)</span>",
+            "SLOT 3<br><span style='font-size:13px; font-weight:normal; color:#555;'>(1.30pm - 2.30pm)</span>",
+            "SLOT 4<br><span style='font-size:13px; font-weight:normal; color:#555;'>(2.30pm - 3.30pm)</span>",
+            "SLOT 5<br><span style='font-size:13px; font-weight:normal; color:#555;'>(3.30pm - 4.30pm)</span>"
+        ];
+
         for (let i = 0; i < 5; i++) {
             document.getElementById(`slot_${i}`).disabled = false;
-            document.getElementById(`label_${i}`).innerHTML = `SLOT ${i + 1}`;
+            document.getElementById(`label_${i}`).innerHTML = namaPaparanSlot[i];
         }
 
         fetch(WEB_APP_URL + "?nocache=" + new Date().getTime())
@@ -197,16 +222,16 @@
             statusText.style.color = "#2a9d8f";
             
             bookedSlots.forEach(booking => {
-                // Menukar tarikh dari sheet dan borang kepada format standard yang serupa (YYYY-MM-DD)
                 let tarikhSheetTerlaras = pastikanFormatSama(booking.tarikh);
                 let tarikhBorangTerlaras = pastikanFormatSama(dipilihTarikh);
                 
                 if (tarikhSheetTerlaras === tarikhBorangTerlaras) {
                     for (let i = 0; i < 5; i++) {
                         const slotName = `SLOT ${i + 1}`;
-                        if (String(booking.slot).trim().toUpperCase() === slotName) {
+                        // PENGUBAHAN 3: Menggunakan .startsWith bagi mengelakkan ralat jika format teks bertukar panjang
+                        if (String(booking.slot).trim().toUpperCase().startsWith(slotName)) {
                             document.getElementById(`slot_${i}`).disabled = true;
-                            document.getElementById(`label_${i}`).innerHTML = `${slotName} <b style="color:#d62828;">[PENUH ❌]</b>`;
+                            document.getElementById(`label_${i}`).innerHTML = `SLOT ${i + 1} <b style="color:#d62828;">[PENUH ❌]</b>`;
                         }
                     }
                 }
@@ -260,7 +285,8 @@
         document.getElementById('slipDate').innerText = date;
         document.getElementById('slipSlot').innerText = slot;
 
-        const mesejWA = `Hai Admin Pusat Terapi,%0A%0ASaya ingin mengesahkan tempahan slot terapi bertarikh *${date}*:%0A%0A*DETAIL BOOKING:*%0A👤 Nama Pelajar: ${name.toUpperCase()}%0A📞 No. Tel Penjaga: ${phone}%0A⏰ Slot Pilihan: *${slot}*%0A%0A(Saya sertakan bukti gambar resit pembayaran di bawah ini). Terima kasih!`;
+        // PENGUBAHAN 4: Menyertakan teks Peringatan Mesra ke dalam pesanan WhatsApp secara automatik
+        const mesejWA = `Hai Admin Pusat Terapi GSCc,%0A%0ASaya ingin mengesahkan tempahan slot terapi bertarikh *${date}*:%0A%0A*DETAIL BOOKING:*%0A👤 Nama Pelajar: ${name.toUpperCase()}%0A📞 No. Tel Penjaga: ${phone}%0A⏰ Slot Pilihan: *${slot}*%0A%0A*🌟 Peringatan Mesra 🌟*%0A- Sila hadir mengikut masa yang ditempah.%0A- Penukaran tarikh/masa perlu dibuat sekurang-kurangnya 5 hari lebih awal.%0A- Kelewatan or ketidakhadiran pada waktu ditempah tidak layak untuk pemulangan wang.%0A- Tempoh sesi: 50 minit terapi + 10 minit konsultasi.%0A%0A(Saya sertakan bukti gambar resit pembayaran di bawah ini). Terima kasih!`;
         
         document.getElementById('waLink').href = `https://wa.me/${ADMIN_WHATSAPP}?text=${mesejWA}`;
         document.getElementById('slipModal').style.display = 'flex';
